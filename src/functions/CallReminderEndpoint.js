@@ -2,7 +2,8 @@ const axios = require('axios');
 const { app } = require('@azure/functions');
 
 app.timer('CallReminderEndpoint', {
-    schedule: '0 0 6 * * 1-5',
+    schedule: '0 1 0 * * *', // This cron expression runs the function every day at midnight UTC.
+    // The function handler that will be executed on the timer trigger.
     handler: async (myTimer, context) => {
         const timeStamp = new Date().toISOString();
         context.log('Timer trigger function started at:', timeStamp);
